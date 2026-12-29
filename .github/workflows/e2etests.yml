@@ -69,7 +69,7 @@ jobs:
 
   TestIstioForServicemeshInstall:
     needs: PrepareDesigns
-    uses: meshery/meshery/.github/workflows/test_adaptersv2.yaml@master
+    uses: MuhammadFaizan-prog/meshery/.github/workflows/test_adaptersv2.yaml@ci/register-k8s-connection-27547
     with:
       expected_resources: istiod,istio-egressgateway,istio-ingressgateway,meshery-istio
       expected_resources_types: pod,pod,pod,pod
@@ -89,7 +89,7 @@ jobs:
 
   TestIstioForServicemeshAndAddon:
     needs: PrepareDesigns
-    uses: meshery/meshery/.github/workflows/test_adaptersv2.yaml@master
+    uses: MuhammadFaizan-prog/meshery/.github/workflows/test_adaptersv2.yaml@ci/register-k8s-connection-27547
     with:
       expected_resources: istiod,istio-egressgateway,istio-ingressgateway,grafana,prometheus,meshery-istio
       expected_resources_types: pod,pod,pod,pod,pod,pod
@@ -109,7 +109,7 @@ jobs:
 
   TestIstioForServicemeshAndSampleApp:
     needs: PrepareDesigns
-    uses: meshery/meshery/.github/workflows/test_adaptersv2.yaml@master
+    uses: MuhammadFaizan-prog/meshery/.github/workflows/test_adaptersv2.yaml@ci/register-k8s-connection-27547
     with:
       expected_resources: istiod,details,productpage,ratings,reviews-v1,reviews-v2,reviews-v3,meshery-istio
       expected_resources_types: pod,pod,pod,pod,pod,pod,pod,pod
