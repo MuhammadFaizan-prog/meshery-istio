@@ -166,3 +166,4 @@ jobs:
           commit_author: ${{ github.actor }} <${{ github.actor }}@users.noreply.github.com>
           commit_options: "--signoff"
           commit_message: "[Docs] Test status of adapter"
+# rerun against meshery 77f7470f
