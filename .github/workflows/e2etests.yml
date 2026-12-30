@@ -167,3 +167,4 @@ jobs:
           commit_options: "--signoff"
           commit_message: "[Docs] Test status of adapter"
 # rerun against meshery 77f7470f
+# rerun against meshery a8fc74aa
