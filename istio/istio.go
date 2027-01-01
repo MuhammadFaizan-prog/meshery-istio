@@ -107,16 +107,7 @@ func (istio *Istio) ApplyOperation(ctx context.Context, opReq adapter.OperationR
 	case common.SmiConformanceOperation:
 		go func(hh *Istio, ee *meshes.EventsResponse) {
 			name := operations[opReq.OperationName].Description
-			_, err := hh.RunSMITest(adapter.SMITestOptions{
-				Ctx:         context.TODO(),
-				OperationID: ee.OperationId,
-				Labels: map[string]string{
-					"istio-injection": "enabled",
-				},
-				Namespace:   "meshery",
-				Manifest:    string(operations[opReq.OperationName].Templates[0]),
-				Annotations: make(map[string]string),
-			})
+			_, err := hh.RunSMITest(smiTestOptions(ee.OperationId, string(operations[opReq.OperationName].Templates[0]), kubeConfigs))
 			if err != nil {
 				ee.Summary = fmt.Sprintf("Error while %s %s test", status.Running, name)
 				ee.Details = err.Error()
@@ -249,6 +240,22 @@ func (istio *Istio) ApplyOperation(ctx context.Context, opReq adapter.OperationR
 	}
 
 	return nil
+}
+
+// smiTestOptions returns the options for the SMI conformance test.
+// The test runs only on the clusters given in Kubeconfigs.
+func smiTestOptions(operationID, manifest string, kubeConfigs []string) adapter.SMITestOptions {
+	return adapter.SMITestOptions{
+		Ctx:         context.TODO(),
+		OperationID: operationID,
+		Kubeconfigs: kubeConfigs,
+		Labels: map[string]string{
+			"istio-injection": "enabled",
+		},
+		Namespace:   "meshery",
+		Manifest:    manifest,
+		Annotations: make(map[string]string),
+	}
 }
 
 // CreateKubeconfigs creates and writes passed kubeconfig onto the filesystem

@@ -424,3 +424,16 @@ func getLoggerHandler(t *testing.T) logger.Handler {
 	})
 	return log
 }
+
+func TestSMITestOptionsPassesKubeconfigs(t *testing.T) {
+	kubeConfigs := []string{"cluster-a", "cluster-b"}
+
+	opts := smiTestOptions("op-id", "manifest", kubeConfigs)
+
+	if !reflect.DeepEqual(opts.Kubeconfigs, kubeConfigs) {
+		t.Errorf("Kubeconfigs = %v, want %v", opts.Kubeconfigs, kubeConfigs)
+	}
+	if opts.OperationID != "op-id" || opts.Manifest != "manifest" {
+		t.Errorf("OperationID = %q, Manifest = %q", opts.OperationID, opts.Manifest)
+	}
+}
